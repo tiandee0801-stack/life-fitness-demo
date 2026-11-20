@@ -1,4 +1,4 @@
-# AI 运动健康 Coach
+# AI Coach
 
 **[项目介绍与公开演示](https://tiandee0801-stack.github.io/life-fitness-demo/)** · 面向海外 C 端的 AI 教练与运动健康咨询项目。
 
@@ -8,7 +8,7 @@ GitHub Pages 承载静态回放。英文场景无输入采集、无实时模型�
 
 ## 早期互动展示
 
-[Life Fitness 互动展示](https://tiandee0801-stack.github.io/life-fitness-demo/showcase.html)是 2026 年居家健身产品实践，展示训练档案、弯举样例、练后反馈和历史记录。档案与示例反馈保存在当前浏览器，自选视频仅本机预览。讲解、骨架和计数来自预设样例，摄像头和模型能力可通过下面的本地版体验。
+[AI Coach 早期交互演示](https://tiandee0801-stack.github.io/life-fitness-demo/showcase.html)是 2026 年居家健身产品实践，展示训练档案、弯举样例、练后反馈和历史记录。档案与示例反馈保存在当前浏览器，自选视频仅本机预览。讲解、骨架和计数来自预设样例，摄像头和模型能力可通过下面的本地版体验。
 
 1. 在「目标」保存演示档案，在「训练」打开 Coach，查看流程讲解。
 2. 点击「播放完整流程样例」，查看原创几何动画和同步骨架。

@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#133e37">
-  <title>Life Fitness · AI Coach｜个人实践 Demo</title>
+  <title>AI Coach · 本地演示</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <button class="brand" data-page="home" aria-label="Life Fitness，返回开始页">
+    <button class="brand" data-page="home" aria-label="AI Coach，返回开始页">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M7 5v18h14M13 5v12h8"/></svg></span>
-      <span>Life Fitness<span class="brand-sub">AI COACH · 个人实践 DEMO</span></span>
+      <span>AI Coach<span class="brand-sub">本地演示</span></span>
     </button>
     <nav aria-label="主要导航">
       <button class="nav-button active" data-page="home" aria-current="page">开始</button>
@@ -131,7 +131,7 @@
 
     <section class="page" id="page-history" hidden aria-labelledby="history-title"><div class="page-heading"><div><p class="eyebrow">03 / YOUR TRAINING JOURNAL</p><h1 id="history-title">每一次，都值得记录。</h1><p>留下真实感受，给下一次训练一些参考。</p></div><div class="heading-actions"><a class="button secondary compact" href="/api/export" download>导出我的记录 <span aria-hidden="true">↓</span></a><button class="button primary compact" data-page="coach">回到 Coach <span aria-hidden="true">↗</span></button></div></div><div class="history-summary"><span id="history-count">0</span> 条本机训练记录 <small>仅展示你保存的内容</small></div><div id="history-list" class="history-list"></div><div class="history-footer"><p>导出 JSON 包含档案、对话、训练反馈与分析结果，不含视频文件。清空前请保留自己的原始视频。</p><button class="inline-link danger-link" id="clear-data">清空本 Demo 的数据</button></div></section>
   </main>
-  <footer class="site-footer"><span>Life Fitness · AI Coach</span><span>个人实践 Demo <span class="footer-dot">·</span> 小步开始，真实记录。</span><button id="footer-about">关于这个作品 ↗</button></footer>
+  <footer class="site-footer"><span>AI Coach</span><span>个人实践 Demo <span class="footer-dot">·</span> 小步开始，真实记录。</span><button id="footer-about">关于这个作品 ↗</button></footer>
   <div id="toast" class="toast" role="status" hidden></div>
   <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><p class="eyebrow">ABOUT THIS PRACTICE</p><button class="close-button" id="close-about" aria-label="关闭作品说明">×</button></div><h2 id="about-title">一个从想法走向验证的作品。</h2><p>这是 2026 年 10 月新制作的个人实践 Demo，用于展示产品设计、AI 能力整合与验证过程；不代表新浪或任何既有品牌的正式产品。</p><div class="about-section"><h3>本版可以体验</h3><p>保存居家训练条件、与本地 AI Coach 对话、提交弯举视频进行关键点与次数观察、保存练后反馈并导出本机记录。</p></div><div class="about-section"><h3>实际接入与借鉴</h3><p>动作识别使用 RTMPose 模型；计数逻辑参考 Good-GYM 的状态转换思路并单独适配。OpenPose、EasyMocap、QuickPose 已评估，本版未接入。Coach 使用本地模型与精选资料，不宣称做过 SFT、模型微调或临床验证。</p></div><div class="about-section"><h3>结果如何看待</h3><p>示例资料仅帮助体验输入流程。模型答复、视频结果和失败状态按实际执行展示。尚未开展真实用户交付；没有使用历史留存、商业收入或康复效果数据。</p></div><div class="about-section"><h3>本机数据</h3><p>本版为单机、单人使用，不提供账号隔离。资料、对话、上传视频与反馈保存在本机，可在训练记录页导出记录或清空数据。导出的 JSON 不含视频文件，清空前请保留自己的原始视频。</p></div><button class="button primary full-width" id="about-done">明白，继续体验</button></dialog>
   <script src="/app.js" defer></script>

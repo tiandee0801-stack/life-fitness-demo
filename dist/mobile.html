@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="Life Fitness 居家健身产品 Demo：AI Coach、弯举视频观察与训练记录。">
-  <title>Life Fitness · 居家运动助手</title>
+  <meta name="description" content="AI Coach 本地演示，支持弯举视频观察与训练记录。">
+  <title>AI Coach · 本地演示</title>
   <link rel="stylesheet" href="mobile.css">
   <script src="mobile.js" defer></script>
 </head>
@@ -30,8 +30,8 @@
 
   <div class="app-shell">
     <header class="app-header">
-      <a class="wordmark" href="mobile.html" aria-label="Life Fitness 首页">Life<span>FITNESS</span></a>
-      <span class="header-caption">HOME FITNESS</span>
+      <a class="wordmark" href="mobile.html" aria-label="AI Coach 首页">AI <span>Coach</span></a>
+      <span class="header-caption">本地演示</span>
     </header>
 
     <main>
@@ -116,12 +116,12 @@
       </section>
 
       <section class="app-view settings-view" id="view-settings" aria-label="设置" hidden>
-        <div class="identity-card"><div class="identity-row"><div class="app-icon"><svg class="icon"><use href="#i-curl"/></svg></div><div><div class="wordmark">Life<span>FITNESS</span></div><p>居家运动，记录每一步。</p></div></div><div class="identity-badges"><span>个人 Demo</span><span>本机处理</span><span>本地数据</span></div></div>
+        <div class="identity-card"><div class="identity-row"><div class="app-icon"><svg class="icon"><use href="#i-curl"/></svg></div><div><div class="wordmark">AI <span>Coach</span></div><p>居家运动，记录每一步。</p></div></div><div class="identity-badges"><span>个人 Demo</span><span>本机处理</span><span>本地数据</span></div></div>
         <details class="settings-group"><summary><span class="setting-icon green"><svg class="icon"><use href="#i-run"/></svg></span><span><strong>训练</strong><small>单动作观察与训练记录</small></span><svg class="icon disclosure"><use href="#i-chevron"/></svg></summary><div class="settings-content"><p>当前支持肱二头肌弯举。先填写训练档案，再向 AI Coach 提问；视频分析结果用于观察完整周期，不评定动作是否标准。</p><button class="button secondary full-width" type="button" data-tab="goals">编辑训练档案</button></div></details>
         <details class="settings-group"><summary><span class="setting-icon cyan"><svg class="icon"><use href="#i-scan"/></svg></span><span><strong>识别与画面</strong><small>回放骨架、拍摄与计数</small></span><svg class="icon disclosure"><use href="#i-chevron"/></svg></summary><div class="settings-content"><label class="switch-row" for="overlay-toggle"><span>显示回放骨架<small>仅在视频完成分析后显示</small></span><input id="overlay-toggle" type="checkbox" checked><span class="switch-visual" aria-hidden="true"></span></label><p>选择视频中清晰可见的一侧，确保肩、肘、腕完整入镜。视频在录制结束后分析，最长 45 秒；多人、遮挡或信息不足时会提示无法可靠计数。</p></div></details>
-        <details class="settings-group"><summary><span class="setting-icon mint"><svg class="icon"><use href="#i-lock"/></svg></span><span><strong>隐私与数据</strong><small>无需登录 · 本机保存</small></span><svg class="icon disclosure"><use href="#i-chevron"/></svg></summary><div class="settings-content"><p>训练档案、对话、视频和记录保存在这台电脑。导出文件包含结构化记录，不包含视频文件。</p><button id="export-data" type="button" class="button secondary full-width">导出我的记录<svg class="icon small"><use href="#i-arrow"/></svg></button><button id="clear-data" type="button" class="button danger full-width">清空 Life Fitness 数据</button></div></details>
-        <details class="settings-group"><summary><span class="setting-icon orange"><svg class="icon"><use href="#i-info"/></svg></span><span><strong>关于这个项目</strong><small>产品背景与开源参考</small></span><svg class="icon disclosure"><use href="#i-chevron"/></svg></summary><div class="settings-content"><p><strong>Life Fitness · 居家健身产品 Demo</strong></p><p>本 Demo 于 2026 年新实现。“疫情中期居家健身”是案例背景假设，不代表当时已开发或上线。</p><p>手机端布局与视觉参考 <a href="https://github.com/yo-WASSUP/Good-GYM" target="_blank" rel="noopener noreferrer">Good-GYM</a>，项目代码使用 MIT 许可。这里以 Web 方式重新实现界面，接入 Life Fitness 自有演示流程，非 Good-GYM 官方产品。</p><p>AI Coach 与视频姿态分析为两个独立能力。对话不读取视频结果；计数是当前 Demo 的可观察周期，不是动作标准度或医学评估。</p><p class="credits">Good-GYM © 2024 yo-WASSUP · MIT</p><a class="text-link" href="/">查看原版界面 <span aria-hidden="true">↗</span></a></div></details>
-        <p class="settings-footer">Life Fitness · HOME FITNESS DEMO<br><span>保持运动，也看见自己的每一步。</span></p>
+        <details class="settings-group"><summary><span class="setting-icon mint"><svg class="icon"><use href="#i-lock"/></svg></span><span><strong>隐私与数据</strong><small>无需登录 · 本机保存</small></span><svg class="icon disclosure"><use href="#i-chevron"/></svg></summary><div class="settings-content"><p>训练档案、对话、视频和记录保存在这台电脑。导出文件包含结构化记录，不包含视频文件。</p><button id="export-data" type="button" class="button secondary full-width">导出我的记录<svg class="icon small"><use href="#i-arrow"/></svg></button><button id="clear-data" type="button" class="button danger full-width">清空 AI Coach 本地数据</button></div></details>
+        <details class="settings-group"><summary><span class="setting-icon orange"><svg class="icon"><use href="#i-info"/></svg></span><span><strong>关于这个项目</strong><small>产品背景与开源参考</small></span><svg class="icon disclosure"><use href="#i-chevron"/></svg></summary><div class="settings-content"><p><strong>AI Coach · 本地演示</strong></p><p>本 Demo 于 2026 年新实现。“疫情中期居家健身”是案例背景假设，不代表当时已开发或上线。</p><p>手机端布局与视觉参考 <a href="https://github.com/yo-WASSUP/Good-GYM" target="_blank" rel="noopener noreferrer">Good-GYM</a>，项目代码使用 MIT 许可。这里以 Web 方式重新实现界面，接入 AI Coach 的演示流程，非 Good-GYM 官方产品。</p><p>AI Coach 与视频姿态分析为两个独立能力。对话不读取视频结果；计数是当前 Demo 的可观察周期，不是动作标准度或医学评估。</p><p class="credits">Good-GYM © 2024 yo-WASSUP · MIT</p><a class="text-link" href="/">查看原版界面 <span aria-hidden="true">↗</span></a></div></details>
+        <p class="settings-footer">AI Coach · 本地演示<br><span>保持运动，也看见自己的每一步。</span></p>
       </section>
     </main>
 

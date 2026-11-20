@@ -471,10 +471,10 @@
   $('month-prev').addEventListener('click',()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()-1,1);state.selectedDate=null;renderHistory();});
   $('month-next').addEventListener('click',()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()+1,1);state.selectedDate=null;renderHistory();});
 
-  $('export-data').addEventListener('click',()=>{const link=document.createElement('a');link.href='/api/export';link.download='LifeFitness-本机记录.json';document.body.append(link);link.click();link.remove();toast('正在导出记录 JSON，不包含视频文件。');});
+  $('export-data').addEventListener('click',()=>{const link=document.createElement('a');link.href='/api/export';link.download='AI-Coach-本机记录.json';document.body.append(link);link.click();link.remove();toast('正在导出记录 JSON，不包含视频文件。');});
   $('clear-data').addEventListener('click',async()=>{
     if(state.initialLoading||busyVideo()||state.chatBusy||state.profileBusy||state.feedbackBusy||state.capture||state.cameraPending||state.clearing){toast('请先等待当前请求或录制结束。');return;}
-    if(!window.confirm('确定清空这个 Life Fitness Demo 的档案、对话、训练记录和上传视频吗？导出的 JSON 不包含视频文件，请先保留自己的原始视频。此操作无法撤销，不会删除其他项目的数据。'))return;
+    if(!window.confirm('确定清空这个 AI Coach 演示 的档案、对话、训练记录和上传视频吗？导出的 JSON 不包含视频文件，请先保留自己的原始视频。此操作无法撤销，不会删除其他项目的数据。'))return;
     state.clearing=true;updateControls();
     try{
       await api('/api/data',{method:'DELETE'});storage.clear();resetResult();stopRecording(true);releaseBlob();
@@ -501,7 +501,7 @@
       const result=await api('/api/health');
       if(!result.coach?.available)setText($('coach-status'),'本地模型组件暂不可用。请求失败时会明确说明。');
       if(!result.vision?.available)status('本地动作识别组件暂不可用，请先确认已通过启动脚本打开。',true);
-    }catch{toast('无法连接本机服务，请通过 Life Fitness 启动脚本打开。');}
+    }catch{toast('无法连接本机服务，请通过 AI Coach 本地启动方式打开。');}
   }
   async function restoreJob() {
     if(state.initialLoading||state.clearing||state.file||state.capture||state.cameraPending||state.jobStatus)return;

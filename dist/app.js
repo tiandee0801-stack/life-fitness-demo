@@ -212,7 +212,7 @@
   }
   $('clear-data').addEventListener('click',async()=>{
     if(['queued','running'].includes(state.jobStatus)||state.chatBusy){toast('请等待本次请求结束，再清空数据。');return;}
-    if(!window.confirm('确定清空这个 Life Fitness Demo 的档案、对话、训练记录和上传视频吗？导出的 JSON 不包含视频文件，清空前请保留自己的原始视频。此操作无法撤销，不会删除其他项目的数据。'))return;
+    if(!window.confirm('确定清空这个 AI Coach 演示 的档案、对话、训练记录和上传视频吗？导出的 JSON 不包含视频文件，清空前请保留自己的原始视频。此操作无法撤销，不会删除其他项目的数据。'))return;
     try{await api('/api/data',{method:'DELETE'});location.replace('/#home');location.reload();}catch(error){toast(`未能清空：${error.message}`);}
   });
   function renderSavedChats(chats){

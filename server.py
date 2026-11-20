@@ -1,4 +1,4 @@
-"""Life Fitness single-user local demo. No external API, no corporate claims."""
+"""AI Coach single-user local demo. No external API, no corporate claims."""
 from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -345,7 +345,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Content-Type-Options','nosniff')
         if download:
-            self.send_header('Content-Disposition','attachment; filename="life-fitness-records.json"')
+            self.send_header('Content-Disposition','attachment; filename="ai-coach-records.json"')
         self.end_headers()
         if self.command!='HEAD': self.wfile.write(data)
 
@@ -495,7 +495,7 @@ if __name__=='__main__':
     PORT,DATA=args.port,args.data_dir.resolve()
     initialize()
     httpd=ThreadingHTTPServer(('127.0.0.1',PORT),Handler)
-    print(f'Life Fitness 本地 Demo：http://127.0.0.1:{PORT}',flush=True)
+    print(f'AI Coach 本地 Demo：http://127.0.0.1:{PORT}',flush=True)
     try:httpd.serve_forever()
     except KeyboardInterrupt:pass
     finally:httpd.server_close();POOL.shutdown(wait=False,cancel_futures=True)
