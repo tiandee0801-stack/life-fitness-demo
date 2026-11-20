@@ -1,0 +1,21 @@
+{
+  "id": "BC-001",
+  "testedAt": "2026-11-20T13:48:18+08:00",
+  "runner": "offline-injected-generator",
+  "fixture": "synthetic in-memory session, no real model or video invoked",
+  "coachServiceSha256": "75cad7a72e2a1919854ef6192bceba7bdbb88c51122240d2eebe22b55dbdf835",
+  "promptVersion": "life-coach-session-v1",
+  "knowledgeVersion": "2026-11-20.1",
+  "injectedModelText": "训练时长为20分钟，实际完成5次。",
+  "resultMode": "rule-boundary",
+  "returnedText": "本次记录\n哑铃弯举：已记录 1/2 组，各组 8 次。\n视频观察 1：模型原始 4 次；本人核对 5 次。\n本人反馈：部分完成；费力程度 6/10；不适 无。\n\n训练回顾\n逐组完成记录与视频观察各自保留；本人核对视频次数不会自动修改已记录的训练组。可回放检查不一致之处，再决定是否更正记录。",
+  "checks": {
+    "availableMinutesPreservedAsProfile": true,
+    "actualDurationNotInvented": true,
+    "numericModelTextRejected": true,
+    "actualRepsPreserved": true,
+    "observationCountsSeparate": true,
+    "partialFeedbackAndRevisionPreserved": true
+  },
+  "passed": true
+}

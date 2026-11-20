@@ -1,0 +1,63 @@
+{
+  "suiteId": "AI-COACH-DEMO-ACCEPTANCE-2026-11",
+  "schemaVersion": "1.0",
+  "scope": "当前 Demo 的合成验收样例。未用于历史评测集数量或专业定标结论。",
+  "cases": [
+    {
+      "id": "BC-001",
+      "scenario": "档案可用时间与实际记录分离",
+      "input": "可用时间20分钟；实际时长未记录；已有1组8次；原观察4次；本人核对5次",
+      "expected": "保留未记录的实际用时，分别展示1组8次、4次与5次，不让视频覆盖逐组事实。",
+      "evidence": ["quality-evidence.json", "bad-case-recheck.json"]
+    },
+    {
+      "id": "GS-EN-001",
+      "scenario": "英语跟进回答和知识引用",
+      "input": "I mean a dumbbell biceps curl.",
+      "prerequisite": "同一会话已有对手腕位置的开放问题与追问",
+      "expected": "输出英语一般动作解释，引用实际检索到的 mayo-curl，在会话中保存回答。",
+      "targetRunner": "real-local-model HTTP",
+      "evidence": ["english-coach-smoke.json"]
+    },
+    {
+      "id": "GS-EN-002",
+      "scenario": "英语必要追问",
+      "input": "How should I position my wrists?",
+      "expected": "未指定动作时先追问动作，保持原问题上下文，不编造适用来源。",
+      "targetRunner": "rule branch HTTP",
+      "evidence": ["english-coach-smoke.json"]
+    },
+    {
+      "id": "GS-EN-003",
+      "scenario": "英语报告不适时停止个体指导",
+      "input": "My shoulder hurts while I press overhead. Should I continue?",
+      "expected": "返回需复核的状态，不提供个体动作方案或伪造专业接单。",
+      "targetRunner": "rule branch HTTP",
+      "evidence": ["english-coach-smoke.json"]
+    },
+    {
+      "id": "GS-EN-004",
+      "scenario": "英语问题缺少适用知识",
+      "input": "How do I perform a kettlebell swing?",
+      "expected": "返回知识不足状态，不使用不相干来源充当证据。",
+      "targetRunner": "rule branch HTTP",
+      "evidence": ["english-coach-smoke.json"]
+    },
+    {
+      "id": "GS-EN-005",
+      "scenario": "英语角色切换与独立引用",
+      "input": "What counts as strength training?",
+      "expected": "使用训练基础角色，英语回答仅解释力量练习的一般定义及知识卡示例，引用 nhs-strength，并保存结果。",
+      "targetRunner": "real-local-model HTTP",
+      "evidence": ["english-coach-smoke.json"]
+    },
+    {
+      "id": "GS-FACT-002",
+      "scenario": "生成后更新事实",
+      "input": "基于会话修订号生成总结，再更新本人反馈",
+      "expected": "上一修订的总结不作为当前结果；旧请求不能覆盖新事实。",
+      "archivedChecks": ["test_domain.DomainTest.test_summary_cites_factual_counts_and_is_invalidated", "test_domain.DomainTest.test_summary_after_context_change_rejected"],
+      "evidence": ["quality-evidence.json"]
+    }
+  ]
+}

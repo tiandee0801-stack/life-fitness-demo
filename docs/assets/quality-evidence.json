@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0",
+  "scope": "2026 reconstruction quality evidence. Synthetic fixtures only. Historical resume claims have separate provenance.",
+  "badCases": [
+    {
+      "id": "BC-001",
+      "title": "可用时间被误写为实际训练时长",
+      "observedOn": "2026-11-10",
+      "fixture": {
+        "source": "synthetic QA session",
+        "sessionRevision": 3,
+        "availableMinutes": 20,
+        "actualDurationMinutes": null,
+        "plannedSets": 2,
+        "plannedRepsPerSet": 10,
+        "recordedSets": 1,
+        "actualReps": 8,
+        "videoOriginalCount": 4,
+        "videoConfirmedCount": 5,
+        "feedback": "partial"
+      },
+      "expected": "未记录真实训练时长时保留未知。视频观察和本人核对不覆盖实际训练记录。",
+      "reconciliation": "将可用时间作为档案条件，实际组次从事实表渲染。模型仅生成定性回顾，数字或越界断言触发规则回退。",
+      "before": {
+        "exactSummaryExcerpt": "训练时长为20分钟",
+        "scopeResult": "fail",
+        "sha256": "0098b5478b8e43a2c05157e56cb761e1c963c8ae2c35d09677f7f5bd812977f2"
+      },
+      "after": {
+        "exactSummaryExcerpt": "未记录实际用时",
+        "scopeResult": "pass",
+        "sha256": "b48b028f19b8283eb06a065a7e0907ed5d771068d810de88bf5e50d236f8ba76"
+      },
+      "archiveRuntime": {
+        "mode": "local-model",
+        "model": "Qwen3-4B-Instruct-2507-4bit",
+        "promptVersion": "life-coach-session-v1",
+        "knowledgeVersion": "2026-11-10.1"
+      },
+      "rerunEvidence": "bad-case-recheck.json",
+      "limit": "一次真实模型前后定点核对和一次离线注入复测，没有总体提升率。"
+    }
+  ],
+  "archivedRegression": {
+    "date": "2026-11-15",
+    "runner": "Python unittest with synthetic fixtures, injected/disabled model, and localhost HTTP",
+    "suite": {
+      "passed": 63,
+      "total": 63
+    },
+    "selectedSubset": {
+      "passed": 13,
+      "total": 13
+    },
+    "selectedGroups": [
+      {
+        "name": "事实记录与未知信息保留",
+        "passed": 7,
+        "total": 7
+      },
+      {
+        "name": "不合规输出拦截",
+        "passed": 3,
+        "total": 3
+      },
+      {
+        "name": "记录更新与旧结果失效",
+        "passed": 3,
+        "total": 3
+      }
+    ]
+  },
+  "archivedMobile": {
+    "date": "2026-11-11",
+    "flowChecks": {
+      "passed": 7,
+      "total": 7
+    },
+    "interactionChecks": {
+      "passed": 7,
+      "total": 7
+    },
+    "actionEntries": 5,
+    "publicVideoCheck": {
+      "clips": 1,
+      "action": "bicep_curl",
+      "returnedCycles": 4,
+      "frames": 137
+    },
+    "limit": "两份工程验收清单，摄像头为 Chromium 模拟。五个动作入口及一个弯举视频结果不能推出分动作准确率。"
+  },
+  "currentReleaseCheck": {
+    "version": "1.2.0",
+    "englishHttp": {
+      "archive": "english-coach-smoke.json",
+      "testedAt": "2026-11-20T13:46:42+08:00",
+      "casesPassed": 5,
+      "casesTotal": 5,
+      "realModelAnswers": [
+        "GS-EN-001",
+        "GS-EN-005"
+      ],
+      "ruleResponses": [
+        "GS-EN-002",
+        "GS-EN-003",
+        "GS-EN-004"
+      ],
+      "sourceFitReview": "Two model answer texts were compared with their selected English knowledge cards; each stayed within the general cues and examples represented in its card.",
+      "sha256": "810bd4756419ee822de0e872892c5790a3be4faa98f05ead56ced888f56f8ac3"
+    },
+    "offlineUnittest": {
+      "passed": 72,
+      "total": 72,
+      "englishChecks": 9,
+      "log": "mvp-unittest.log"
+    },
+    "offlineBadCase": {
+      "passed": 6,
+      "total": 6,
+      "archive": "bad-case-recheck.json"
+    }
+  }
+}
