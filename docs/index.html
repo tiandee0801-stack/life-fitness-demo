@@ -17,6 +17,7 @@
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">↗</span> AI Coach</a>
       <nav aria-label="项目导航">
         <a href="#overview">项目</a>
+        <a href="#v14-comparison">V1.4 对照</a>
         <a href="#english-coach">英文 Demo</a>
         <a href="#quality-evidence">评测</a>
       </nav>
@@ -30,8 +31,8 @@
           <h1 id="home-title">AI <span>Coach</span></h1>
           <p class="hero-intro">把健身、减脂和运动健康咨询中的用户条件、专业知识和人工复核串成可重复的教练服务。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#english-coach">体验英文 Demo <span aria-hidden="true">↘</span></a>
-            <a class="button button-outline" href="#quality-evidence">查看评测案例</a>
+            <a class="button button-primary" href="#v14-comparison">查看 V1.4 实测对照 <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="#english-coach">体验英文 Demo</a>
           </div>
           <p class="role">项目角色 <strong>AI 产品经理</strong></p>
         </div>
@@ -61,6 +62,59 @@
         <div><dt>各教练角色候选样本</dt><dd>2,000 余条</dd><dd class="metric-note">组织生成，并推动规则清洗、去重、抽检及人工检查。</dd></div>
       </dl>
       <p class="scope-note">上述数字为既有项目工作量口径。2026 年公开 Demo 使用合成样本展示产品流程，模型与质量记录均注明实际验证范围。</p>
+    </section>
+
+    <section id="v14-comparison" class="release-band" aria-labelledby="release-title">
+      <div class="container section">
+        <div class="section-heading">
+          <h2 id="release-title">V1.4 · 更正器械后，保留力量目标</h2>
+          <p>用相同的英文输入复测 V1.3.0 和 V1.4.0，看看用户更正器械后，Coach 怎样更新建议。</p>
+        </div>
+
+        <div class="release-inputs">
+          <div>
+            <h3>先确认力量目标</h3>
+            <blockquote lang="en">I want to get stronger at home. I have a resistance band and want to know where to start.</blockquote>
+          </div>
+          <div>
+            <h3>再更正器械</h3>
+            <blockquote lang="en">Actually, I don’t have a band. Show me options.</blockquote>
+          </div>
+        </div>
+
+        <div class="release-comparison">
+          <article class="release-panel" aria-labelledby="release-before">
+            <h3 id="release-before">V1.3.0 · 修复前</h3>
+            <p>移除弹力带相关选项，同时把已经确认的力量目标改为未定，给出了混合方向。</p>
+            <ul class="release-options" lang="en">
+              <li>Easy movement</li>
+              <li>Bodyweight strength</li>
+            </ul>
+          </article>
+          <article class="release-panel release-panel-current" aria-labelledby="release-after">
+            <h3 id="release-after">V1.4.0 · 修复后</h3>
+            <p>记录没有弹力带，保留在家练力量的目标，只展示当前可选的力量方向。</p>
+            <ul class="release-options" lang="en">
+              <li>Bodyweight strength</li>
+              <li>Modified push-up technique</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="release-result">
+          <p><strong>规则负责更新条件和筛选选项。</strong> 两版都拒绝已经失效的 <span lang="en">Resistance-band strength</span> 选项。只说没有弹力带时，V1.3 会再次询问目标，V1.4 会直接刷新力量选项。</p>
+          <p><strong>本地 Qwen 负责解释选中的动作。</strong> 选择 <span lang="en">Bodyweight strength</span> 后，实测答复依据 Mayo Clinic 的深蹲资料，解释下降时膝盖和脚的相对位置。</p>
+          <blockquote lang="en">While lowering in a bodyweight squat, the knees should stay centered over the feet and not roll inward or outward.</blockquote>
+          <p class="scope-note">以上是 2026 年 12 月 10 日本机测试的静态回放。公开页面不调用模型。</p>
+        </div>
+
+        <div class="evidence-links">
+          <a href="https://github.com/tiandee0801-stack/ai-coach-mvp/blob/v1.4.0/artifacts/standalone-v14-equipment-correction.json">查看修复前后记录 ↗</a>
+          <a href="https://github.com/tiandee0801-stack/ai-coach-mvp/releases/download/v1.4.0/v1.4.0-equipment-correction.json">查看 V1.4.0 正式版复测 ↗</a>
+          <a href="https://github.com/tiandee0801-stack/ai-coach-mvp/blob/v1.4.0/standalone_coach.py">查看 V1.4 规则源码 ↗</a>
+          <a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/squat/vid-20084663">查看深蹲知识来源 ↗</a>
+        </div>
+      </div>
     </section>
 
     <section id="english-coach" class="demo-band" aria-labelledby="demo-title" lang="en">
@@ -139,7 +193,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="container"><span>AI Coach</span><a href="https://github.com/tiandee0801-stack/life-fitness-demo">项目代码 ↗</a></div>
+    <div class="container"><span>AI Coach</span><a href="https://github.com/tiandee0801-stack/ai-coach-mvp/tree/v1.4.0">V1.4 产品源码 ↗</a></div>
   </footer>
 </body>
 </html>

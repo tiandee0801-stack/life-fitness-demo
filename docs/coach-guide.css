@@ -122,6 +122,26 @@ h3 { margin-bottom: 6px; font-size: 1.15rem; line-height: 1.35; }
 .metrics dd:not(.metric-note) { order: -1; margin: 0 0 8px; color: var(--accent); font-weight: 740; font-size: clamp(1.42rem, 3.3vw, 2.4rem); letter-spacing: -.04em; line-height: 1.2; }
 .metric-note, .scope-note { margin: 8px 0 0; font-size: .87rem; color: var(--muted); }
 
+.release-band { background: #171f19; border-top: 1px solid var(--edge); }
+.release-band h2 { text-wrap: balance; }
+.release-inputs, .release-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.release-inputs { margin-bottom: 18px; }
+.release-inputs > div { padding: 13px 16px; border-left: 2px solid #647968; background: #202c24; }
+.release-inputs h3 { color: var(--muted); font-size: .85rem; }
+.release-inputs blockquote, .release-result blockquote { margin: 7px 0 0; overflow-wrap: anywhere; font-size: .94rem; }
+.release-panel { padding: clamp(15px, 2.7vw, 28px); border: 1px solid var(--edge); border-radius: 14px; background: var(--surface); }
+.release-panel-current { border-color: #769052; background: #222e20; }
+.release-panel-current h3 { color: var(--accent); }
+.release-panel p { margin: 9px 0 12px; color: var(--muted); font-size: .9rem; }
+.release-options { display: grid; row-gap: 6px; margin: 0; padding-left: 1.2em; font-weight: 660; }
+.release-options li::marker { color: var(--highlight); }
+.release-panel-current .release-options li::marker { color: var(--accent); }
+.release-result { max-width: 52rem; margin-top: 18px; }
+.release-result p { margin-bottom: 9px; color: var(--muted); font-size: .91rem; }
+.release-result strong { color: var(--text); }
+.release-result blockquote { padding: 8px 12px; border-left: 2px solid var(--accent); background: #212d23; }
+.release-result .scope-note { margin-top: 12px; font-size: .85rem; }
+
 .demo-band { background: #151e18; border-block: 1px solid var(--edge); scroll-margin-top: 0; }
 .demo-layout { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.25fr); gap: 16px; align-items: start; }
 .scenario-controls, .scenario-output {
@@ -200,7 +220,7 @@ h3 { margin-bottom: 6px; font-size: 1.15rem; line-height: 1.35; }
   .header-inner { min-height: 60px; gap: 7px; }
   nav { gap: clamp(8px, 3vw, 15px); }
   nav a { font-size: .81rem; }
-  .hero-grid, .demo-layout, .quality-case { grid-template-columns: 1fr; }
+  .hero-grid, .demo-layout, .quality-case, .release-inputs, .release-comparison { grid-template-columns: 1fr; }
   .hero-grid { gap: 29px; padding-block: 44px; }
   .section-heading { margin-bottom: 19px; }
   .metrics { grid-template-columns: 1fr; gap: 8px; }

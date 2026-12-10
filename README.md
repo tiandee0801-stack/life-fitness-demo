@@ -2,6 +2,8 @@
 
 **[项目介绍与公开演示](https://tiandee0801-stack.github.io/life-fitness-demo/)** · 面向海外 C 端的 AI 教练与运动健康咨询项目。
 
+**[V1.4 实测对照](https://tiandee0801-stack.github.io/life-fitness-demo/#v14-comparison)** 展示用户更正器械后，Coach 如何保留力量目标并刷新候选动作。完整应用、运行说明和本机测试记录见 [AI Coach V1.4 产品源码](https://github.com/tiandee0801-stack/ai-coach-mvp/tree/v1.4.0)。
+
 公开页面包含 2026 年的合成样例交互、真实本地模型运行回放，以及训练总结的 Bad Case 修订记录。[英文 Coach 场景](https://tiandee0801-stack.github.io/life-fitness-demo/#english-coach)使用固定样例，可查看补问、专业边界、无适用知识，以及两种有依据的角色回答。支持查阅运行版本与知识来源。[评测与问题回流](https://tiandee0801-stack.github.io/life-fitness-demo/#quality-evidence)提供可用时间误写成实际时长的修订证据和离线检查记录。
 
 GitHub Pages 承载静态回放。英文场景无输入采集、无实时模型调用。[英文 Coach 本地复测示例](examples/english-coach/)可运行离线规则，并可按说明配置 Qwen 后复测真实调用。
@@ -14,7 +16,7 @@ GitHub Pages 承载静态回放。英文场景无输入采集、无实时模型�
 2. 点击「播放完整流程样例」，查看原创几何动画和同步骨架。
 3. 保存感受，在「历史」回看。「设置」可以导出或清空浏览器演示数据。
 
-## 本地版
+## 本地版（早期训练演示）
 
 `server.py` 是仅绑定 `127.0.0.1` 的单人服务；不应直接暴露到公网。Python 3.11+，另需 ffmpeg/ffprobe、rtmlib、onnxruntime、opencv-python、numpy；本地 Coach 当前使用 Apple Silicon 的 mlx-lm。模型需自行下载并核对上游许可证。
 
